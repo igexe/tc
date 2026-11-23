@@ -1,0 +1,22 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Scenes/Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Scenes/chao.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scripts/Testes.gd" type="Script" id=3]
+[ext_resource path="res://Scenes/Broca.tscn" type="PackedScene" id=4]
+[ext_resource path="res://Scenes/Espinho.tscn" type="PackedScene" id=5]
+
+[node name="Testes" type="Node2D"]
+script = ExtResource( 3 )
+
+[node name="chao" parent="." instance=ExtResource( 2 )]
+tile_data = PoolIntArray( 0, 1, 65538, 65536, 1, 65538, 131072, 1, 65538, 196608, 1, 65538, 262144, 1, 65538, 327680, 1, 65538, 393216, 1, 65538, 458752, 1, 65538, 524288, 1, 65538, 589824, 1, 65538, 655360, 1, 65538, 720896, 1, 0, 720897, 1, 1, 720898, 1, 1, 720899, 1, 1, 720900, 1, 1, 720901, 1, 1, 720902, 1, 1, 720903, 1, 1, 720904, 1, 1, 720905, 1, 1, 720906, 1, 1, 720907, 1, 2, 1048582, 1, 65538, 1048583, 1, 65538, 1048584, 1, 65538, 1048585, 1, 65538, 1048586, 1, 65538, 1048587, 1, 65538, 1048588, 1, 65536, 1048589, 1, 65536, 1048590, 1, 65536, 1048591, 1, 65536, 1048592, 1, 131072, 1048593, 1, 131072, 1048594, 1, 131072, 1048595, 1, 131072, 1048596, 1, 131072, 1048597, 1, 131072, 1048598, 1, 131072, 1048599, 1, 131072, 1048600, 1, 131072, 1048601, 1, 131072, 1048602, 1, 131073, 1048603, 1, 131073, 1048604, 1, 131073, 1048605, 1, 131073, 1048606, 1, 131074, 1048607, 1, 131074, 1048608, 1, 131074, 1048609, 1, 131074 )
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( 225, 230 )
+
+[node name="Broca" parent="." instance=ExtResource( 4 )]
+position = Vector2( 94, 160 )
+
+[node name="Espinho" parent="." instance=ExtResource( 5 )]
+tile_data = PoolIntArray( 720908, 0, 0, 720909, 0, 0, 720910, 0, 0, 786465, -1073741824, 0, 852001, -1073741824, 0, 917537, -1073741824, 0, 983073, -1073741824, 0 )

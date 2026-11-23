@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://scripts/Broca.gd" type="Script" id=1]
+[ext_resource path="res://Sprites/inimigos/broca.png" type="Texture" id=2]
+
+[sub_resource type="CapsuleShape2D" id=4]
+height = 12.0
+
+[sub_resource type="CapsuleShape2D" id=5]
+radius = 3.0
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 26.75, 16 )
+
+[node name="Broca" type="KinematicBody2D"]
+script = ExtResource( 1 )
+parede_path = NodePath("Parede")
+chao_path = NodePath("Chao")
+tempo_path = NodePath("Timer")
+visao_path = NodePath("Visao")
+ataque_path = NodePath("Ataque")
+sprite_path = NodePath("Sprite")
+
+[node name="Sprite" type="Sprite" parent="."]
+texture = ExtResource( 2 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2( -4, 0 )
+shape = SubResource( 4 )
+
+[node name="Ataque" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ataque"]
+rotation = 1.5708
+shape = SubResource( 5 )
+
+[node name="Visao" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visao"]
+position = Vector2( 28, 0 )
+shape = SubResource( 3 )
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Chao" type="RayCast2D" parent="."]
+visible = false
+position = Vector2( 40, 0 )
+enabled = true
+cast_to = Vector2( 0, 25 )
+
+[node name="Parede" type="RayCast2D" parent="."]
+visible = false
+enabled = true
+cast_to = Vector2( 40, 0 )
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
