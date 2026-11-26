@@ -30,6 +30,9 @@ onready var movimento:Vector2=Vector2.ZERO;
 onready var segue:bool=0;
 onready var visao_jogador:bool=0;
 
+# posição do jogador
+onready var jogador:Vector2=Vector2.ZERO;
+
 
 func _ready()->void:
 		# adicionando ao grupo de inimigos
@@ -131,6 +134,7 @@ func _segue_body_entered(body):
 	if body.is_in_group("jogador"):
 		segue=1;
 		visao_jogador=1;
+		jogador=body.global_position;
 	
 func _segue_body_exited(body):
 	if body.is_in_group("jogador"):
