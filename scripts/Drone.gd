@@ -30,17 +30,17 @@ func _physics_process(delta):
 					visao.position.x=0;
 					
 		else:
-			if visao_jogador and global_position.y<jogador.y:
+			if visao_jogador and global_position.y<jogador.y-10:
 				atacando=1;
 				if direcao==0:
-					movimento=move_and_slide(move(delta,1,-1,aceleracao_h,1.25,movimento.x,velocidade_h,0,0,0,0,1,1,aceleracao_v,1,movimento.y,velocidade_v));
+					movimento=move_and_slide(move(delta,1,-1,aceleracao_h,1.25,movimento.x,velocidade_h,0,0,0,0,1,1,aceleracao_v,0.75,movimento.y,velocidade_v));
 				else:
-					movimento=move_and_slide(move(delta,1,1,aceleracao_h,1.25,movimento.x,velocidade_h,0,0,0,0,1,1,aceleracao_v,1,movimento.y,velocidade_v));
-			elif global_position.y<jogador.y and atacando:
+					movimento=move_and_slide(move(delta,1,1,aceleracao_h,1.25,movimento.x,velocidade_h,0,0,0,0,1,1,aceleracao_v,0.75,movimento.y,velocidade_v));
+			elif global_position.y<jogador.y-10 and atacando:
 				if direcao==0:
-					movimento=move_and_slide(move(delta,1,-1,aceleracao_h,1.25,movimento.x,velocidade_h,0,0,0,0,1,1,aceleracao_v,1,movimento.y,velocidade_v));
+					movimento=move_and_slide(move(delta,1,-1,aceleracao_h,1.25,movimento.x,velocidade_h,0,0,0,0,1,1,aceleracao_v,0.75,movimento.y,velocidade_v));
 				else:
-					movimento=move_and_slide(move(delta,1,1,aceleracao_h,1.25,movimento.x,velocidade_h,0,0,0,0,1,1,aceleracao_v,1,movimento.y,velocidade_v));
+					movimento=move_and_slide(move(delta,1,1,aceleracao_h,1.25,movimento.x,velocidade_h,0,0,0,0,1,1,aceleracao_v,0.75,movimento.y,velocidade_v));
 			else:
 				atacando=0;
 				if global_position.y>posicao.y:

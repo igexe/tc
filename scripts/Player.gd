@@ -3,6 +3,10 @@ extends KinematicBody2D
 class_name Jogador
 
 
+# caminho para mensagem de morte
+export(NodePath) onready var morte_path;
+onready var morte=get_node(morte_path);
+
 # caminho para o sprite
 export(NodePath) onready var sprite_path;
 onready var sprite=get_node(sprite_path);
@@ -64,10 +68,21 @@ func _physics_process(delta:float)->void:
 		movimento=move_and_slide(movimento,Vector2.UP);
 	else:
 		movimento=Vector2(0,0);
-		global_position=salvo;
-		vivo=1;
+		escorrega=0;
+		pulo_parede=0;
+		walljump=0;
+		pode_pular=0;
+		no_chao=0;
+		pulando=0;
+		pulando_ar=0;
 		sufocando=0;
 		recuo=0;
+		# codigo ta todo errado kkkk
+		morte.visivel(1);
+		if Input.is_action_just_pressed("recarga"):
+			global_position=salvo;
+			vivo=1;
+			morte.visivel(0);
 		
 	if get_slide_count() and get_slide_collision(0).collider.name=="Espinho":
 		dano();
